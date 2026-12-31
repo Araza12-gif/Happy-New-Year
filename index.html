@@ -1,0 +1,446 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Dreams ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  min-height:100vh;
+  background:radial-gradient(ellipse at top,#713344,#351923 55%,#1c1019);
+  color:#fff0e9;
+  font-family:'Montserrat',sans-serif;
+  overflow-x:hidden;
+}
+
+.stars{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.star{
+  position:absolute;width:3px;height:3px;
+  background:#ffe6c9;border-radius:50%;
+  animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{to{opacity:.15;transform:scale(.5)}}
+
+.heart{
+  position:fixed;bottom:-30px;color:#f5a7ad;
+  animation:floatUp 9s linear infinite;
+  opacity:.4;pointer-events:none;z-index:0;
+}
+@keyframes floatUp{
+  to{transform:translateY(-110vh) rotate(25deg);opacity:0}
+}
+
+.wrapper{
+  position:relative;z-index:1;
+  width:min(900px,92%);
+  margin:auto;text-align:center;
+  padding:65px 0 50px;
+}
+
+.eyebrow{font-size:10px;letter-spacing:5px;color:#e9b8b2}
+
+h1{
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(50px,10vw,88px);
+  font-weight:400;margin:15px 0;color:#ffe1d1;
+}
+
+.subtitle{font-size:11px;letter-spacing:3px;color:#e9c7bd}
+
+.intro{
+  margin:28px auto 55px;max-width:520px;
+  font-size:13px;line-height:2;color:#f2d9d2;
+}
+
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:34px;font-weight:400;margin-bottom:8px;
+}
+
+.section-note{
+  font-size:10px;letter-spacing:2px;
+  color:#d7aaa7;margin-bottom:28px;
+}
+
+.dream-section{margin:50px auto}
+
+.travel-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;max-width:660px;margin:auto;
+}
+
+.travel-card{
+  background:#f8eee5;
+  border:5px solid #f8eee5;
+  box-shadow:0 10px 25px #10091066;
+  overflow:hidden;transition:.35s;
+}
+
+.travel-card:hover{transform:translateY(-6px) rotate(-1deg)}
+
+.travel-card img{
+  width:100%;height:190px;
+  object-fit:cover;display:block;
+  background:#ead8d0;
+}
+
+.card-info{padding:13px 8px 15px;color:#58343c}
+
+.country-tag{
+  font-size:9px;color:#a16d73;letter-spacing:2px;
+}
+
+.card-info h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:25px;font-weight:600;margin-top:5px;
+}
+
+.card-info p{
+  font-size:9px;letter-spacing:1px;
+  color:#a16d73;margin-top:5px;
+}
+
+.mountain-card{
+  max-width:660px;margin:38px auto 0;
+  position:relative;overflow:hidden;
+  border:5px solid #f8eee5;
+  box-shadow:0 10px 25px #10091066;
+}
+
+.mountain-card img{
+  width:100%;height:300px;
+  object-fit:cover;display:block;
+}
+
+.mountain-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(transparent 15%,#160e19e8);
+  display:flex;flex-direction:column;
+  justify-content:flex-end;padding:25px;
+}
+
+.mountain-overlay h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:38px;
+}
+
+.mountain-overlay p{
+  font-size:10px;letter-spacing:2px;margin-top:7px;
+}
+
+.mountain-quote{
+  font-family:'Great Vibes',cursive;
+  font-size:28px;margin-top:15px;color:#ffe2d4;
+}
+
+.dream-footer{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;line-height:1.8;
+  color:#f3d5cb;margin-top:30px;
+}
+
+.envelope-area{margin:70px auto 30px}
+
+.envelope{
+  position:relative;width:220px;height:145px;
+  margin:30px auto;background:#d9a6a0;
+  border-radius:4px;cursor:pointer;
+  box-shadow:0 12px 30px #10091066;
+  transition:.3s;
+}
+
+.envelope:hover{transform:translateY(-5px)}
+
+.envelope:before{
+  content:"";position:absolute;inset:0;
+  background:#e8bdb3;
+  clip-path:polygon(0 0,100% 0,50% 58%);
+  z-index:2;transition:.5s;transform-origin:top;
+}
+
+.envelope.open:before{transform:rotateX(180deg)}
+
+.envelope:after{
+  content:"♡";position:absolute;left:50%;top:48%;
+  transform:translate(-50%,-50%);
+  font-size:30px;color:#874c59;z-index:3;
+}
+
+.envelope-hint{font-size:10px;letter-spacing:2px;color:#e7b9b4}
+
+.letter{
+  display:none;max-width:620px;margin:30px auto;
+  padding:35px 30px;background:#f8eee5;
+  color:#56343a;border-radius:3px;text-align:left;
+  box-shadow:0 15px 50px #10091066;
+  animation:appear .8s ease;
+}
+
+.letter.show{display:block}
+
+@keyframes appear{
+  from{opacity:0;transform:translateY(15px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.letter h2{
+  font-family:'Great Vibes',cursive;
+  font-size:40px;font-weight:400;
+  text-align:center;margin-bottom:22px;color:#985b67;
+}
+
+.letter p{
+  font-family:'Cormorant Garamond',serif;
+  font-size:19px;line-height:1.8;margin-bottom:15px;
+}
+
+.signature{
+  text-align:right;font-family:'Great Vibes',cursive;
+  font-size:30px;color:#985b67;margin-top:25px;
+}
+
+.final{
+  margin-top:35px;text-align:center;
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;line-height:1.8;color:#ffe0d4;
+}
+
+footer{
+  font-size:9px;letter-spacing:2px;
+  color:#c99598;margin-top:55px;
+}
+
+@media(max-width:480px){
+  .wrapper{padding-top:45px}
+  .travel-grid{gap:12px}
+  .travel-card{border-width:4px}
+  .travel-card img{height:135px}
+  .card-info h3{font-size:21px}
+  .mountain-card img{height:230px}
+  .letter{padding:28px 22px}
+}
+</style>
+</head>
+
+<body>
+<div class="stars" id="stars"></div>
+
+<div class="wrapper">
+
+  <div class="eyebrow">A LITTLE SOMETHING FOR YOU</div>
+  <h1>Happy New Year</h1>
+  <div class="subtitle">WELCOME, 2027 ♡</div>
+
+  <p class="intro">
+    New year, new hopes, and a little collection of places
+    I hope we get to see someday. Maybe some dreams are
+    even more beautiful when they're shared.
+  </p>
+
+  <section class="dream-section">
+    <h2 class="section-title">Places We Dream of Visiting</h2>
+    <p class="section-note">SOMEWHERE IN THE WORLD, SOMEDAY WITH YOU ♡</p>
+
+    <div class="travel-grid">
+
+      <!-- SWITZERLAND -->
+      <div class="travel-card">
+        <img
+          src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=800"
+          alt="Switzerland"
+          onerror="this.style.display='none'">
+        <div class="card-info">
+          <div class="country-tag">SWITZERLAND 🇨🇭</div>
+          <h3>Switzerland</h3>
+          <p>Little moments in the Alps</p>
+        </div>
+      </div>
+
+      <!-- EGYPT -->
+      <div class="travel-card">
+        <img
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/The_Giza_Pyramids.jpg?width=1000"
+          alt="Pyramids of Giza, Egypt"
+          onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Giza-pyramids.JPG?width=1000'">
+        <div class="card-info">
+          <div class="country-tag">EGYPT 🇪🇬</div>
+          <h3>Egypt</h3>
+          <p>A little adventure in history</p>
+        </div>
+      </div>
+
+      <!-- MAKKAH -->
+      <div class="travel-card">
+        <img
+          src="https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?w=800"
+          alt="Makkah"
+          onerror="this.style.display='none'">
+        <div class="card-info">
+          <div class="country-tag">SAUDI ARABIA 🕋</div>
+          <h3>Makkah</h3>
+          <p>A beautiful journey of faith</p>
+        </div>
+      </div>
+
+      <!-- TURKIYE -->
+      <div class="travel-card">
+        <img
+          src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=800"
+          alt="Turkey"
+          onerror="this.style.display='none'">
+        <div class="card-info">
+          <div class="country-tag">TÜRKİYE 🇹🇷</div>
+          <h3>Türkiye</h3>
+          <p>Getting lost in beautiful streets</p>
+        </div>
+      </div>
+
+      <!-- SOUTH KOREA -->
+      <div class="travel-card">
+        <img
+          src="https://images.unsplash.com/photo-1538485399081-7191377e8241?w=800"
+          alt="South Korea"
+          onerror="this.style.display='none'">
+        <div class="card-info">
+          <div class="country-tag">SOUTH KOREA 🇰🇷</div>
+          <h3>South Korea</h3>
+          <p>City lights and little adventures</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- MOUNT RINJANI -->
+    <div class="mountain-card">
+      <img
+        src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200"
+        alt="Mountain scenery"
+        onerror="this.style.display='none'">
+
+      <div class="mountain-overlay">
+        <h3>Mount Rinjani</h3>
+        <p>3,726 MDPL · LOMBOK, INDONESIA</p>
+        <div class="mountain-quote">
+          One day, we'll reach the top together. ♡
+        </div>
+      </div>
+    </div>
+
+    <div class="dream-footer">
+      Maybe one day, these won't just be pictures on a screen.<br>
+      Maybe we'll have our own stories in every place. ♡
+    </div>
+  </section>
+
+  <!-- LETTER -->
+  <section class="envelope-area">
+    <h2 class="section-title">A letter for you</h2>
+    <p class="section-note">THERE'S SOMETHING INSIDE...</p>
+
+    <div class="envelope" id="envelope" onclick="openLetter()"></div>
+    <div class="envelope-hint">CLICK THE ENVELOPE TO OPEN</div>
+  </section>
+
+  <article class="letter" id="letter">
+    <h2>To my favorite person ♡</h2>
+
+    <p>
+      Happy New Year, Sayangggg! Welcome to 2027.
+      Semoga tahun ini banyak hal baik yang datang ke hidup kamu.
+      Semoga semua yang sedang kamu usahakan dimudahkan,
+      semua doa baikmu satu per satu menemukan jalannya,
+      dan kamu selalu punya alasan untuk tersenyum.
+    </p>
+
+    <p>
+      Aku nggak tahu tahun ini akan membawa kita ke cerita
+      yang seperti apa. Tapi jujur, aku masih berharap bisa
+      jadi salah satu bagian dari cerita kamu. Aku masih sayang sama kamu. Hehe, ternyata perasaan
+      itu nggak semudah itu hilang, ya.
+    </p>
+
+    <p>
+      Aku tahu sekarang keadaan kita nggak persis seperti dulu.
+      Aku juga nggak mau memaksakan apa-apa atau meminta kamu
+      untuk buru-buru menentukan sesuatu. Kita jalanin aja
+      pelan-pelan, sambil sama-sama belajar memahami dan
+      menjaga satu sama lain dengan lebih baik.
+    </p>
+
+    <p>
+      Dan siapa tahu, suatu hari nanti kita bisa mengunjungi
+      tempat-tempat yang selama ini cuma jadi wishlist.
+      Melihat indahnya dunia, berdoa di tempat yang kita impikan,
+      sampai mendaki Rinjani dan menikmati pemandangan dari
+      atas sana. Semoga ada kesempatan untuk mewujudkan
+      mimpi-mimpi kecil itu.
+    </p>
+
+    <p>
+      Yang jelas, jangan lupa jaga diri, jangan sering telat makan,
+      jangan terlalu cape ya sayanggg, dan semoga kamu
+      selalu bahagia. Aku tetap berharap hal-hal baik selalu
+      menyertai kamu.
+    </p>
+
+    <p>
+      Makasii ya sayangg sudah pernah dan masih menjadi seseorang
+      yang spesial buat aku. Semoga kalau memang masih ada
+      ruang untuk kita, Allah kasih jalan untuk cerita yang
+      lebih indah.
+    </p>
+
+    <div class="signature">With love, Araa ♡</div>
+
+    <div class="final">
+      I still have a soft spot for you.<br>
+      And yes, you are still my favorite. ♡
+    </div>
+  </article>
+
+  <footer>MADE WITH A LITTLE LOVE · 2027</footer>
+</div>
+
+<script>
+const stars = document.getElementById('stars');
+
+for(let i=0;i<75;i++){
+  const s=document.createElement('span');
+  s.className='star';
+  s.style.left=Math.random()*100+'%';
+  s.style.top=Math.random()*100+'%';
+  s.style.animationDelay=Math.random()*3+'s';
+  stars.appendChild(s);
+}
+
+for(let i=0;i<14;i++){
+  const h=document.createElement('div');
+  h.className='heart';
+  h.textContent='♡';
+  h.style.left=Math.random()*100+'%';
+  h.style.animationDelay=Math.random()*9+'s';
+  h.style.fontSize=(12+Math.random()*17)+'px';
+  document.body.appendChild(h);
+}
+
+function openLetter(){
+  document.getElementById('envelope').classList.add('open');
+  document.getElementById('letter').classList.add('show');
+
+  setTimeout(()=>{
+    document.getElementById('letter').scrollIntoView({
+      behavior:'smooth',
+      block:'start'
+    });
+  },250);
+}
+</script>
+</body>
+</html>
